@@ -1,0 +1,89 @@
+# ============================================================
+# NewMCBot —— QQ 官方机器人绑定门禁
+# 文档：见插件同目录 README.md
+# ============================================================
+
+# 本服唯一标识，写进机器人租约；同一 AppID 只允许一个 server-id 在线
+server-id: "mc-1"
+
+bot:
+  # QQ 开放平台 → 机器人 → 开发设置
+  app-id: ""
+  # 支持 ${ENV_NAME} 从环境变量读取，避免明文写进 Git
+  app-secret: ""
+  # 沙箱环境为 true
+  sandbox: false
+  # 留空则启动后从 /users/@me 自动获取
+  name: ""
+  # 1<<25（群@消息、机器人进退群） | 1<<24（群成员进退） = 50331648
+  intents: 50331648
+
+group:
+  # 唯一生效的群，填事件里的 group_openid（不是群号）
+  openid: ""
+  # 展示给玩家看的群号，仅用于踢人文案
+  number: ""
+
+binding:
+  # 一个 QQ 用户最多绑定几个游戏名
+  max-accounts: 2
+  # 验证码长度（大写字母 + 数字）
+  code-length: 8
+  # 验证码有效期（秒）
+  code-ttl-seconds: 600
+  # 同一 QQ 用户连续输错多少次后临时锁定
+  code-max-attempts: 5
+  # 同一 QQ 用户每分钟最多操作次数
+  rate-limit-per-minute: 5
+
+gate:
+  # 拥有该权限的玩家跳过绑定检查
+  bypass-permission: "newmcbot.bypass"
+  # OP 是否豁免
+  exempt-ops: true
+  # closed: 机器人离线时拒绝未绑定玩家登录；open: 放行并记录待补绑名单
+  fail-mode: closed
+  # 玩家退群解绑后，是否把在线玩家踢下线
+  kick-on-unbind: false
+  kick-message: |
+    你还未绑定QQ
+    请加入QQ群{group}
+    发送@{bot} 绑定 {code}
+  service-unavailable-message: |
+    绑定服务暂不可用
+    请联系管理员
+
+storage:
+  # sqlite（默认，单机） | mysql（多机共享，租约必需）
+  type: sqlite
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    database: newmcbot
+    username: root
+    password: ""
+    table-prefix: "newmcbot_"
+
+lease:
+  # 防止同一个 AppID 被两个服同时使用（顶号）
+  enabled: true
+  # 租约有效期（秒）
+  ttl-seconds: 90
+  # 续期间隔（秒）
+  renew-seconds: 30
+
+messages:
+  bind-success: "绑定成功：{player}（{count}/{max}），请重新进入服务器"
+  bind-already: "你已经绑定过 {player}（{count}/{max}）"
+  bind-limit: "绑定失败：最多绑定 {max} 个账号，请先发送「解绑 游戏名」"
+  bind-taken: "绑定失败：该游戏名已被其他QQ绑定，请联系管理员"
+  bind-invalid-code: "验证码无效或已过期，请重新进入服务器获取"
+  bind-usage: "用法：@机器人 绑定 验证码"
+  bind-invalid-name: "绑定失败：游戏名格式不正确"
+  unbind-success: "解绑成功：{player}"
+  unbind-not-found: "解绑失败：你没有绑定该游戏名"
+  unbind-usage: "用法：@机器人 解绑 游戏名"
+  my-bindings: "你当前绑定：{list}（{count}/{max}）"
+  my-bindings-empty: "你还没有绑定任何游戏名"
+  help: "可用指令：绑定 验证码 / 解绑 游戏名 / 我的绑定"
+  rate-limited: "操作太频繁，请稍后再试"
