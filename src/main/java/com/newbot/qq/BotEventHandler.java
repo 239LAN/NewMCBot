@@ -5,6 +5,7 @@ import com.newbot.binding.BindStatus;
 import com.newbot.config.PluginConfig;
 import com.newbot.model.Binding;
 import com.newbot.model.VerificationCode;
+import com.newbot.util.Scheduler;
 import com.newbot.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -174,13 +175,15 @@ public final class BotEventHandler implements QqEventHandler {
         plugin.bindingService().unbindAll(memberOpenid);
 
         if (config.kickOnUnbind()) {
-            for (Binding binding : affected) {
-                Player player = Bukkit.getPlayerExact(binding.playerName());
-                if (player != null && player.isOnline()) {
-                    Bukkit.getScheduler().runTask(plugin,
-                            () -> player.kickPlayer("QQ 已退群，绑定已解除"));
+            Scheduler.global(plugin, () -> {
+                for (Binding binding : affected) {
+                    Player player = Bukkit.getPlayerExact(binding.playerName());
+                    if (player != null && player.isOnline()) {
+                        Scheduler.forPlayer(plugin, player,
+                                () -> player.kickPlayer("QQ 已退群，绑定已解除"));
+                    }
                 }
-            }
+            });
         }
     }
 

@@ -3,6 +3,7 @@ package com.newbot.binding;
 import com.newbot.NewBotPlugin;
 import com.newbot.model.Binding;
 import com.newbot.storage.Storage;
+import com.newbot.util.Scheduler;
 import com.newbot.util.Text;
 
 import java.util.ArrayList;
@@ -175,8 +176,7 @@ public final class BindingService {
         }
         Binding updated = binding.withUuid(value);
         byPlayer.put(updated.playerNameLower(), updated);
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin,
-                () -> storage.updateUuid(updated.playerNameLower(), value));
+        Scheduler.async(plugin, () -> storage.updateUuid(updated.playerNameLower(), value));
     }
 
     private void removeCache(Binding binding) {

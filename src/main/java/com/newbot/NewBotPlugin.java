@@ -13,6 +13,7 @@ import com.newbot.qq.GatewayClient;
 import com.newbot.qq.QqApi;
 import com.newbot.storage.SqlStorage;
 import com.newbot.storage.Storage;
+import com.newbot.util.Scheduler;
 import com.newbot.util.Text;
 import okhttp3.OkHttpClient;
 import org.bukkit.ChatColor;
@@ -57,6 +58,9 @@ public final class NewBotPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instanceId = UUID.randomUUID().toString();
+        if (Scheduler.isFolia()) {
+            getLogger().info("检测到 Folia，已启用区域调度器适配");
+        }
         saveDefaultConfig();
         config = PluginConfig.load(getConfig());
 
@@ -158,7 +162,7 @@ public final class NewBotPlugin extends JavaPlugin {
     }
 
     private void scheduleTasks() {
-        getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {
+        Scheduler.asyncTimer(this, () -> {
             if (codeService != null) {
                 codeService.cleanup();
             }
@@ -168,10 +172,10 @@ public final class NewBotPlugin extends JavaPlugin {
             if (attemptGuard != null) {
                 attemptGuard.cleanup();
             }
-        }, 1200L, 1200L);
+        }, 60_000L, 60_000L);
 
-        long renewTicks = Math.max(200L, config.leaseRenewSeconds() * 20L);
-        getServer().getScheduler().runTaskTimerAsynchronously(this, () -> {
+        long renewMillis = Math.max(10_000L, config.leaseRenewSeconds() * 1000L);
+        Scheduler.asyncTimer(this, () -> {
             PluginConfig cfg = config;
             GatewayClient current = gateway;
             if (!leaseHeld || cfg == null || current == null) {
@@ -183,7 +187,7 @@ public final class NewBotPlugin extends JavaPlugin {
                 current.stop();
                 leaseHeld = false;
             }
-        }, renewTicks, renewTicks);
+        }, renewMillis, renewMillis);
     }
 
     public void reloadAll(CommandSender sender) {
@@ -225,7 +229,7 @@ public final class NewBotPlugin extends JavaPlugin {
         AtomicInteger counter = msgSeq.computeIfAbsent(messageId, key -> new AtomicInteger());
         int seq = counter.incrementAndGet();
         String text = Text.trimTo(content, 500);
-        getServer().getScheduler().runTaskAsynchronously(this, () -> {
+        Scheduler.async(this, () -> {
             if (!currentApi.sendGroupMessage(groupOpenid, text, messageId, seq)) {
                 getLogger().warning("[QQ] 被动回复失败 msg_id=" + messageId + " seq=" + seq);
             }

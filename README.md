@@ -19,7 +19,8 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 
 | 项目 | 要求 |
 | --- | --- |
-| 服务端 | Paper / Spigot 1.20.1 及以上，Java 17 及以上（已在 Paper 1.20.1 验证加载） |
+| 服务端 | Paper / Spigot 1.21.1、1.21.11、26.1.2、26.2、26.3；Folia 仅 26.3 |
+| Java | 1.21.x 需 Java 21；26.x 需 Java 25（插件以 Java 21 编译，可在更高版本运行） |
 | QQ 机器人 | 已在 [QQ 开放平台](https://q.qq.com/) 创建，并取得 AppID 与 AppSecret |
 | 机器人能力 | 已开通群聊能力，且已被邀请进入目标群 |
 | 群成员事件 | 建议授予机器人群管理员权限，并确认 `GROUP_MEMBER_EVENT (1<<24)` 具备订阅权限 |
@@ -30,7 +31,7 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 
 ## 2. 安装
 
-1. 将 `NewBot-1.0.0.jar` 放入 `plugins/` 目录。
+1. 将 `NewBot-1.0.1.jar` 放入 `plugins/` 目录。
 2. 启动一次服务器，生成 `plugins/NewBot/config.yml`。
 3. 按第 3 节完成配置。
 4. 重启服务器（`/reload` 无法保证第三方插件状态完整重建，建议重启）。
@@ -40,7 +41,7 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 ```bash
 chmod +x build.sh
 ./build.sh
-# 产物：target/NewBot-1.0.0.jar（已 shade okhttp / gson / sqlite / mysql 驱动）
+# 产物：target/NewBot-1.0.1.jar（已 shade okhttp / gson / sqlite / mysql 驱动）
 ```
 
 `build.sh` 会将版本号、构建时间与 git commit 写入 `build.properties`，`/newbot version` 读取该文件。亦可直接执行 `mvn package`，此时构建信息显示为 `dev / unknown`。
@@ -264,13 +265,13 @@ reload 会重建连接与租约；若修改了 `storage` 类型，须重启服�
 
 已验证：
 
-- Paper 1.20.1 加载、启用、SQLite 建表与配置生成
+- Spigot 1.21.1、五个 Paper 版本（1.21.1、1.21.11、26.1.2、26.2、26.3）与 Folia 26.3 加载、启用、SQLite 建表、命令输出
 - 协议级模拟登录：未绑定被拒绝、提示文案含群号与验证码、重复登录复用同一验证码
 - 管理员手动绑定后同一玩家可正常进入；解绑后再次被拒绝
 - 单个 openid 第 3 个账号被上限拦截；同一游戏名被其他 openid 绑定时被拒
 - 控制台命令与状态输出
 - `/newbot about`、`/newbot version` 输出（含作者 239LAN_ 与仓库地址）
-- 编译打包（Java 17）
+- 编译打包（Java 21）
 
 需在真实机器人环境验证：
 

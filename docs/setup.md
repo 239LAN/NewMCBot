@@ -2,8 +2,8 @@
 
 本文档面向服务器管理员与运维人员，完整说明从注册 QQ 开放平台开发者账号、创建机器人、配置事件订阅，到安装插件、填写配置、功能验收与故障排查的全过程。
 
-- 适用版本：NewBot 1.0.0
-- 服务端要求：Paper / Spigot 1.20.1 及以上，Java 17 及以上
+- 适用版本：NewBot 1.0.1
+- 服务端要求：Paper / Spigot 1.21.1 至 26.3，Java 21（26.x 需 Java 25）；Folia 仅支持 26.3
 - 机器人接入方式：WebSocket 长连接（无需公网回调地址）
 - 预计耗时：40 至 70 分钟，不含平台主体认证审核时间
 
@@ -32,8 +32,8 @@
 
 | 项目 | 要求 | 说明 |
 | --- | --- | --- |
-| 服务端 | Paper / Spigot 1.20.1 及以上 | 已在 Paper 1.20.1 build 196 验证 |
-| Java | 17 及以上 | 插件以 Java 17 编译 |
+| 服务端 | Paper / Spigot 1.21.1 及以上 | 已在 Spigot 1.21.1、Paper 1.21.1 / 1.21.11 / 26.1.2 / 26.2 / 26.3 与 Folia 26.3 验证 |
+| Java | 21 及以上（26.x 需 25） | 插件以 Java 21 编译，可在 25 运行 |
 | 网络 | 可访问 `api.bot.qq.com` 与 `bots.qq.com` | 出站 443 端口，WebSocket 长连接 |
 | 公网 IP | 非必需 | 仅在启用开放平台 IP 白名单时需要 |
 
@@ -215,7 +215,7 @@ AppSecret 支持在平台侧查看与重置。重置后所有已部署实例须�
 
 ### 6.1 获取插件
 
-从 GitHub Releases 下载 `NewBot-1.0.0.jar`：
+从 GitHub Releases 下载 `NewBot-1.0.1.jar`：
 
 ```
 https://github.com/239LAN/NewMCBot/releases
@@ -387,7 +387,7 @@ lease:
 启动服务器后，控制台应依次出现以下输出：
 
 ```
-[NewBot] Enabling NewBot v1.0.0
+[NewBot] Enabling NewBot v1.0.1
 [NewBot] 存储已就绪: SQLite
 [NewBot] 已加载 0 条绑定
 [QQ] 已就绪，机器人: <昵称>

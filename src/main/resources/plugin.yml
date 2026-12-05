@@ -1,7 +1,8 @@
 name: NewBot
-version: 1.0.0
+version: 1.0.1
 main: com.newbot.NewBotPlugin
-api-version: '1.20'
+api-version: '1.21'
+folia-supported: true
 authors: [ 239LAN_ ]
 website: https://github.com/239LAN/NewMCBot
 description: QQ 官方机器人绑定门禁：未绑定 QQ 的玩家无法进入服务器

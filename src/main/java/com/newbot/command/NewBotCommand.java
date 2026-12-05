@@ -86,7 +86,7 @@ public final class NewBotCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(ChatColor.GOLD + "NewBot " + ChatColor.WHITE + "v" + BuildInfo.version());
         sender.sendMessage(ChatColor.YELLOW + "构建: " + ChatColor.WHITE + BuildInfo.buildStamp()
                 + ChatColor.GRAY + " (" + BuildInfo.commitShort() + ")");
-        sender.sendMessage(ChatColor.YELLOW + "适配: " + ChatColor.WHITE + "Paper/Spigot 1.20.1+ · Java 17+");
+        sender.sendMessage(ChatColor.YELLOW + "适配: " + ChatColor.WHITE + "Paper/Spigot 1.21.1–26.3 · Folia 26.3 · Java 21+（26.x 需 25）");
         sender.sendMessage(ChatColor.YELLOW + "许可: " + ChatColor.WHITE + BuildInfo.license()
                 + ChatColor.GRAY + " · " + BuildInfo.repo());
     }

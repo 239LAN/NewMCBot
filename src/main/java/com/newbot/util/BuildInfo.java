@@ -27,7 +27,7 @@ public final class BuildInfo {
         } catch (IOException ignored) {
             // 使用默认值
         }
-        VERSION = value(props, "version", "1.0.0");
+        VERSION = value(props, "version", "1.0.1");
         BUILD_DATE = value(props, "build.date", "dev");
         BUILD_TIME = value(props, "build.time", "");
         COMMIT = value(props, "git.commit", "unknown");
