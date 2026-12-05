@@ -11,6 +11,8 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 - 采用 WSS 长连接，支持心跳、断线重连与会话恢复
 - 默认使用 SQLite，可选 MySQL；提供审计日志与机器人租约机制，避免同一 AppID 多实例同时在线
 
+完整部署流程见 [部署与配置教程](./docs/setup.md)，涵盖开发者账号注册、机器人创建、事件订阅、插件配置与功能验收。
+
 ---
 
 ## 1. 环境要求
@@ -287,6 +289,8 @@ NewMCBot/
 ├── build.sh              # 写入构建信息后打包
 ├── LICENSE               # AGPL-3.0
 ├── README.md
+├── docs/
+│   └── setup.md          # 部署与配置教程
 └── src/main/
     ├── java/com/newmcbot/
     │   ├── NewMCBotPlugin.java
