@@ -1,4 +1,4 @@
-package com.newmcbot.qq;
+package com.newbot.qq;
 
 public interface QqEventHandler {
 

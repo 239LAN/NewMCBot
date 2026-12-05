@@ -1,11 +1,11 @@
-package com.newmcbot.qq;
+package com.newbot.qq;
 
-import com.newmcbot.NewMCBotPlugin;
-import com.newmcbot.binding.BindStatus;
-import com.newmcbot.config.PluginConfig;
-import com.newmcbot.model.Binding;
-import com.newmcbot.model.VerificationCode;
-import com.newmcbot.util.Text;
+import com.newbot.NewBotPlugin;
+import com.newbot.binding.BindStatus;
+import com.newbot.config.PluginConfig;
+import com.newbot.model.Binding;
+import com.newbot.model.VerificationCode;
+import com.newbot.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -19,9 +19,9 @@ import java.util.stream.Collectors;
  */
 public final class BotEventHandler implements QqEventHandler {
 
-    private final NewMCBotPlugin plugin;
+    private final NewBotPlugin plugin;
 
-    public BotEventHandler(NewMCBotPlugin plugin) {
+    public BotEventHandler(NewBotPlugin plugin) {
         this.plugin = plugin;
     }
 

@@ -1,4 +1,4 @@
-package com.newmcbot.binding;
+package com.newbot.binding;
 
 public enum BindStatus {
     OK,

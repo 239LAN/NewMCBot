@@ -1,11 +1,11 @@
-package com.newmcbot.qq;
+package com.newbot.qq;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.newmcbot.NewMCBotPlugin;
-import com.newmcbot.config.PluginConfig;
+import com.newbot.NewBotPlugin;
+import com.newbot.config.PluginConfig;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -31,7 +31,7 @@ public final class GatewayClient {
 
     private static final String OS_NAME = System.getProperty("os.name", "linux");
 
-    private final NewMCBotPlugin plugin;
+    private final NewBotPlugin plugin;
     private final PluginConfig config;
     private final AccessTokenManager tokens;
     private final QqApi api;
@@ -59,7 +59,7 @@ public final class GatewayClient {
     private volatile String botName;
     private volatile String lastError;
 
-    public GatewayClient(NewMCBotPlugin plugin, PluginConfig config, AccessTokenManager tokens,
+    public GatewayClient(NewBotPlugin plugin, PluginConfig config, AccessTokenManager tokens,
                          QqApi api, QqEventHandler handler, OkHttpClient http) {
         this.plugin = plugin;
         this.config = config;
@@ -67,8 +67,8 @@ public final class GatewayClient {
         this.api = api;
         this.handler = handler;
         this.http = http;
-        this.scheduler = Executors.newScheduledThreadPool(2, namedFactory("NewMCBot-Gateway"));
-        this.dispatcher = Executors.newSingleThreadExecutor(namedFactory("NewMCBot-Event"));
+        this.scheduler = Executors.newScheduledThreadPool(2, namedFactory("NewBot-Gateway"));
+        this.dispatcher = Executors.newSingleThreadExecutor(namedFactory("NewBot-Event"));
         this.memberEventsEnabled = (config.intents() & (1L << 24)) != 0;
     }
 
@@ -376,8 +376,8 @@ public final class GatewayClient {
 
         JsonObject properties = new JsonObject();
         properties.addProperty("$os", OS_NAME);
-        properties.addProperty("$browser", "newmcbot");
-        properties.addProperty("$device", "newmcbot");
+        properties.addProperty("$browser", "newbot");
+        properties.addProperty("$device", "newbot");
         d.add("properties", properties);
 
         JsonObject payload = new JsonObject();

@@ -1,19 +1,19 @@
-package com.newmcbot;
+package com.newbot;
 
-import com.newmcbot.binding.AttemptGuard;
-import com.newmcbot.binding.BindingService;
-import com.newmcbot.binding.CodeService;
-import com.newmcbot.binding.RateLimiter;
-import com.newmcbot.command.NewMCBotCommand;
-import com.newmcbot.config.PluginConfig;
-import com.newmcbot.gate.LoginListener;
-import com.newmcbot.qq.AccessTokenManager;
-import com.newmcbot.qq.BotEventHandler;
-import com.newmcbot.qq.GatewayClient;
-import com.newmcbot.qq.QqApi;
-import com.newmcbot.storage.SqlStorage;
-import com.newmcbot.storage.Storage;
-import com.newmcbot.util.Text;
+import com.newbot.binding.AttemptGuard;
+import com.newbot.binding.BindingService;
+import com.newbot.binding.CodeService;
+import com.newbot.binding.RateLimiter;
+import com.newbot.command.NewBotCommand;
+import com.newbot.config.PluginConfig;
+import com.newbot.gate.LoginListener;
+import com.newbot.qq.AccessTokenManager;
+import com.newbot.qq.BotEventHandler;
+import com.newbot.qq.GatewayClient;
+import com.newbot.qq.QqApi;
+import com.newbot.storage.SqlStorage;
+import com.newbot.storage.Storage;
+import com.newbot.util.Text;
 import okhttp3.OkHttpClient;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
@@ -31,7 +31,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 
-public final class NewMCBotPlugin extends JavaPlugin {
+public final class NewBotPlugin extends JavaPlugin {
 
     private volatile PluginConfig config;
     private Storage storage;
@@ -84,10 +84,10 @@ public final class NewMCBotPlugin extends JavaPlugin {
         attemptGuard = new AttemptGuard(config.codeMaxAttempts(), 600_000L);
 
         getServer().getPluginManager().registerEvents(new LoginListener(this), this);
-        NewMCBotCommand command = new NewMCBotCommand(this);
-        if (getCommand("newmcbot") != null) {
-            getCommand("newmcbot").setExecutor(command);
-            getCommand("newmcbot").setTabCompleter(command);
+        NewBotCommand command = new NewBotCommand(this);
+        if (getCommand("newbot") != null) {
+            getCommand("newbot").setExecutor(command);
+            getCommand("newbot").setTabCompleter(command);
         }
 
         startBot();

@@ -1,6 +1,6 @@
-package com.newmcbot.storage;
+package com.newbot.storage;
 
-import com.newmcbot.model.Binding;
+import com.newbot.model.Binding;
 
 import java.util.List;
 

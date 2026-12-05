@@ -1,4 +1,4 @@
-package com.newmcbot.model;
+package com.newbot.model;
 
 public record Binding(
         long id,

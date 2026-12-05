@@ -1,9 +1,9 @@
-package com.newmcbot.gate;
+package com.newbot.gate;
 
-import com.newmcbot.NewMCBotPlugin;
-import com.newmcbot.config.PluginConfig;
-import com.newmcbot.model.Binding;
-import com.newmcbot.model.VerificationCode;
+import com.newbot.NewBotPlugin;
+import com.newbot.config.PluginConfig;
+import com.newbot.model.Binding;
+import com.newbot.model.VerificationCode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -16,9 +16,9 @@ import org.bukkit.event.player.PlayerLoginEvent;
  */
 public final class LoginListener implements Listener {
 
-    private final NewMCBotPlugin plugin;
+    private final NewBotPlugin plugin;
 
-    public LoginListener(NewMCBotPlugin plugin) {
+    public LoginListener(NewBotPlugin plugin) {
         this.plugin = plugin;
     }
 

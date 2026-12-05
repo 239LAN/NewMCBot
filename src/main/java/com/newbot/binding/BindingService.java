@@ -1,9 +1,9 @@
-package com.newmcbot.binding;
+package com.newbot.binding;
 
-import com.newmcbot.NewMCBotPlugin;
-import com.newmcbot.model.Binding;
-import com.newmcbot.storage.Storage;
-import com.newmcbot.util.Text;
+import com.newbot.NewBotPlugin;
+import com.newbot.model.Binding;
+import com.newbot.storage.Storage;
+import com.newbot.util.Text;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -19,13 +19,13 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class BindingService {
 
-    private final NewMCBotPlugin plugin;
+    private final NewBotPlugin plugin;
     private final Storage storage;
 
     private final Map<String, Binding> byPlayer = new ConcurrentHashMap<>();
     private final Map<String, Set<String>> byOpenid = new ConcurrentHashMap<>();
 
-    public BindingService(NewMCBotPlugin plugin, Storage storage) {
+    public BindingService(NewBotPlugin plugin, Storage storage) {
         this.plugin = plugin;
         this.storage = storage;
     }

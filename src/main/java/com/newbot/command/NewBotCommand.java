@@ -1,12 +1,12 @@
-package com.newmcbot.command;
+package com.newbot.command;
 
-import com.newmcbot.NewMCBotPlugin;
-import com.newmcbot.binding.BindStatus;
-import com.newmcbot.config.PluginConfig;
-import com.newmcbot.model.Binding;
-import com.newmcbot.model.VerificationCode;
-import com.newmcbot.util.BuildInfo;
-import com.newmcbot.util.Text;
+import com.newbot.NewBotPlugin;
+import com.newbot.binding.BindStatus;
+import com.newbot.config.PluginConfig;
+import com.newbot.model.Binding;
+import com.newbot.model.VerificationCode;
+import com.newbot.util.BuildInfo;
+import com.newbot.util.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -22,11 +22,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public final class NewMCBotCommand implements CommandExecutor, TabCompleter {
+public final class NewBotCommand implements CommandExecutor, TabCompleter {
 
-    private final NewMCBotPlugin plugin;
+    private final NewBotPlugin plugin;
 
-    public NewMCBotCommand(NewMCBotPlugin plugin) {
+    public NewBotCommand(NewBotPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -53,8 +53,8 @@ public final class NewMCBotCommand implements CommandExecutor, TabCompleter {
             }
         }
 
-        if (!sender.hasPermission("newmcbot.admin")) {
-            sender.sendMessage(ChatColor.RED + "[NewMCBot] 你没有权限，可用：/newmcbot about、/newmcbot version");
+        if (!sender.hasPermission("newbot.admin")) {
+            sender.sendMessage(ChatColor.RED + "[NewBot] 你没有权限，可用：/newbot about、/newbot version");
             return true;
         }
 
@@ -72,7 +72,7 @@ public final class NewMCBotCommand implements CommandExecutor, TabCompleter {
     }
 
     private void about(CommandSender sender) {
-        sender.sendMessage(ChatColor.GOLD + "===== NewMCBot =====");
+        sender.sendMessage(ChatColor.GOLD + "===== NewBot =====");
         sender.sendMessage(ChatColor.WHITE + "QQ 官方机器人绑定门禁");
         sender.sendMessage(ChatColor.GRAY + "未绑定 QQ 的玩家无法进入服务器，绑定在指定群内完成。");
         sender.sendMessage(ChatColor.YELLOW + "作者: " + ChatColor.WHITE + BuildInfo.author());
@@ -83,7 +83,7 @@ public final class NewMCBotCommand implements CommandExecutor, TabCompleter {
     }
 
     private void version(CommandSender sender) {
-        sender.sendMessage(ChatColor.GOLD + "NewMCBot " + ChatColor.WHITE + "v" + BuildInfo.version());
+        sender.sendMessage(ChatColor.GOLD + "NewBot " + ChatColor.WHITE + "v" + BuildInfo.version());
         sender.sendMessage(ChatColor.YELLOW + "构建: " + ChatColor.WHITE + BuildInfo.buildStamp()
                 + ChatColor.GRAY + " (" + BuildInfo.commitShort() + ")");
         sender.sendMessage(ChatColor.YELLOW + "适配: " + ChatColor.WHITE + "Paper/Spigot 1.20.1+ · Java 17+");
@@ -92,25 +92,25 @@ public final class NewMCBotCommand implements CommandExecutor, TabCompleter {
     }
 
     private void help(CommandSender sender) {
-        sender.sendMessage(ChatColor.GOLD + "===== NewMCBot =====");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot about" + ChatColor.GRAY + " 插件与作者信息");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot version" + ChatColor.GRAY + " 版本与构建信息");
-        if (!sender.hasPermission("newmcbot.admin")) {
-            sender.sendMessage(ChatColor.GRAY + "管理命令需要 newmcbot.admin 权限");
+        sender.sendMessage(ChatColor.GOLD + "===== NewBot =====");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot about" + ChatColor.GRAY + " 插件与作者信息");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot version" + ChatColor.GRAY + " 版本与构建信息");
+        if (!sender.hasPermission("newbot.admin")) {
+            sender.sendMessage(ChatColor.GRAY + "管理命令需要 newbot.admin 权限");
             return;
         }
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot status" + ChatColor.GRAY + " 运行状态");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot reload" + ChatColor.GRAY + " 重载配置");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot list [页]" + ChatColor.GRAY + " 绑定列表");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot bind <游戏名> <openid>" + ChatColor.GRAY + " 手动绑定");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot unbind <游戏名>" + ChatColor.GRAY + " 强制解绑");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot code <游戏名>" + ChatColor.GRAY + " 查看验证码");
-        sender.sendMessage(ChatColor.YELLOW + "/newmcbot group" + ChatColor.GRAY + " 群配置与最近活跃群");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot status" + ChatColor.GRAY + " 运行状态");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot reload" + ChatColor.GRAY + " 重载配置");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot list [页]" + ChatColor.GRAY + " 绑定列表");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot bind <游戏名> <openid>" + ChatColor.GRAY + " 手动绑定");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot unbind <游戏名>" + ChatColor.GRAY + " 强制解绑");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot code <游戏名>" + ChatColor.GRAY + " 查看验证码");
+        sender.sendMessage(ChatColor.YELLOW + "/newbot group" + ChatColor.GRAY + " 群配置与最近活跃群");
     }
 
     private void status(CommandSender sender) {
         PluginConfig config = plugin.config();
-        sender.sendMessage(ChatColor.GOLD + "===== NewMCBot =====");
+        sender.sendMessage(ChatColor.GOLD + "===== NewBot =====");
         sender.sendMessage(ChatColor.YELLOW + "QQ 状态: " + ChatColor.WHITE + plugin.botState());
         sender.sendMessage(ChatColor.YELLOW + "机器人: " + ChatColor.WHITE + plugin.botDisplayName());
         sender.sendMessage(ChatColor.YELLOW + "群: " + ChatColor.WHITE
@@ -149,43 +149,43 @@ public final class NewMCBotCommand implements CommandExecutor, TabCompleter {
 
     private void unbind(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            sender.sendMessage(ChatColor.RED + "用法: /newmcbot unbind <游戏名>");
+            sender.sendMessage(ChatColor.RED + "用法: /newbot unbind <游戏名>");
             return;
         }
         boolean removed = plugin.bindingService().adminUnbind(args[1]);
         sender.sendMessage(removed
-                ? ChatColor.GREEN + "[NewMCBot] 已解绑 " + args[1]
-                : ChatColor.RED + "[NewMCBot] 未找到绑定: " + args[1]);
+                ? ChatColor.GREEN + "[NewBot] 已解绑 " + args[1]
+                : ChatColor.RED + "[NewBot] 未找到绑定: " + args[1]);
     }
 
     private void bind(CommandSender sender, String[] args) {
         if (args.length < 3) {
-            sender.sendMessage(ChatColor.RED + "用法: /newmcbot bind <游戏名> <openid>");
+            sender.sendMessage(ChatColor.RED + "用法: /newbot bind <游戏名> <openid>");
             return;
         }
         BindStatus status = plugin.bindingService().adminBind(args[2], args[1]);
         String message = switch (status) {
-            case OK -> ChatColor.GREEN + "[NewMCBot] 已手动绑定 " + args[1];
-            case ALREADY -> ChatColor.YELLOW + "[NewMCBot] 该 openid 已绑定此游戏名";
-            case LIMIT -> ChatColor.RED + "[NewMCBot] 该 openid 已达到绑定上限";
-            case TAKEN -> ChatColor.RED + "[NewMCBot] 该游戏名已被其他 openid 绑定";
-            case INVALID_NAME -> ChatColor.RED + "[NewMCBot] 游戏名格式不正确";
+            case OK -> ChatColor.GREEN + "[NewBot] 已手动绑定 " + args[1];
+            case ALREADY -> ChatColor.YELLOW + "[NewBot] 该 openid 已绑定此游戏名";
+            case LIMIT -> ChatColor.RED + "[NewBot] 该 openid 已达到绑定上限";
+            case TAKEN -> ChatColor.RED + "[NewBot] 该游戏名已被其他 openid 绑定";
+            case INVALID_NAME -> ChatColor.RED + "[NewBot] 游戏名格式不正确";
         };
         sender.sendMessage(message);
     }
 
     private void code(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            sender.sendMessage(ChatColor.RED + "用法: /newmcbot code <游戏名>");
+            sender.sendMessage(ChatColor.RED + "用法: /newbot code <游戏名>");
             return;
         }
         VerificationCode code = plugin.codeService().findByPlayer(args[1]);
         if (code == null) {
-            sender.sendMessage(ChatColor.YELLOW + "[NewMCBot] 没有有效验证码，请让玩家先尝试登录一次");
+            sender.sendMessage(ChatColor.YELLOW + "[NewBot] 没有有效验证码，请让玩家先尝试登录一次");
             return;
         }
         long remain = Math.max(0, (code.expiresAt() - System.currentTimeMillis()) / 1000L);
-        sender.sendMessage(ChatColor.GREEN + "[NewMCBot] " + code.playerName()
+        sender.sendMessage(ChatColor.GREEN + "[NewBot] " + code.playerName()
                 + " 的验证码: " + ChatColor.GOLD + code.code()
                 + ChatColor.GRAY + "（剩余 " + remain + " 秒）");
     }
@@ -223,7 +223,7 @@ public final class NewMCBotCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        boolean admin = sender.hasPermission("newmcbot.admin");
+        boolean admin = sender.hasPermission("newbot.admin");
         if (args.length == 1) {
             List<String> base = new ArrayList<>(List.of("about", "version", "help"));
             if (admin) {

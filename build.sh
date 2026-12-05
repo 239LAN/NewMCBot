@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# 构建 NewMCBot：写入构建信息后打包，产物在 target/NewMCBot-<version>.jar
+# 构建 NewBot：写入构建信息后打包，产物在 target/NewBot-<version>.jar
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-VERSION=$(awk '/<artifactId>NewMCBot<\/artifactId>/{flag=1;next} flag && /<version>/{gsub(/.*<version>|<\/version>.*/,"");print;exit}' pom.xml)
+VERSION=$(awk '/<artifactId>NewBot<\/artifactId>/{flag=1;next} flag && /<version>/{gsub(/.*<version>|<\/version>.*/,"");print;exit}' pom.xml)
 VERSION=${VERSION:-1.0.0}
 
 COMMIT=$(git rev-parse HEAD 2>/dev/null || echo unknown)
@@ -22,8 +22,8 @@ author=239LAN_
 license=AGPL-3.0
 EOF
 
-echo "构建 NewMCBot v$VERSION ($COMMIT) $DATE $TIME"
+echo "构建 NewBot v$VERSION ($COMMIT) $DATE $TIME"
 mvn clean package "$@"
 
 echo
-echo "产物: target/NewMCBot-$VERSION.jar"
+echo "产物: target/NewBot-$VERSION.jar"

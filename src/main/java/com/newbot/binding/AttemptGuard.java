@@ -1,4 +1,4 @@
-package com.newmcbot.binding;
+package com.newbot.binding;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

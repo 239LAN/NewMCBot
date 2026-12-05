@@ -1,4 +1,4 @@
-package com.newmcbot.binding;
+package com.newbot.binding;
 
 import java.util.ArrayDeque;
 import java.util.Deque;

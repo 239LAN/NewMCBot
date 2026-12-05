@@ -1,8 +1,8 @@
-# NewMCBot 部署与配置教程
+# NewBot 部署与配置教程
 
 本文档面向服务器管理员与运维人员，完整说明从注册 QQ 开放平台开发者账号、创建机器人、配置事件订阅，到安装插件、填写配置、功能验收与故障排查的全过程。
 
-- 适用版本：NewMCBot 1.0.0
+- 适用版本：NewBot 1.0.0
 - 服务端要求：Paper / Spigot 1.20.1 及以上，Java 17 及以上
 - 机器人接入方式：WebSocket 长连接（无需公网回调地址）
 - 预计耗时：40 至 70 分钟，不含平台主体认证审核时间
@@ -107,7 +107,7 @@
 
 ### 3.2 跳过 AI 服务
 
-创建过程中平台会引导配置 AI 服务。NewMCBot 属于自行实现业务逻辑的原创机器人，不依赖平台 AI 能力，在「设置 AI 服务」步骤选择「稍后连接」跳过即可。
+创建过程中平台会引导配置 AI 服务。NewBot 属于自行实现业务逻辑的原创机器人，不依赖平台 AI 能力，在「设置 AI 服务」步骤选择「稍后连接」跳过即可。
 
 ### 3.3 取得 AppID 与 AppSecret
 
@@ -160,7 +160,7 @@ AppSecret 支持在平台侧查看与重置。重置后所有已部署实例须�
 - 连接成功并收到 `READY`：权限正常。
 - 连接被关闭并返回关闭码 `4014`：当前账号未获该 Intent 授权。
 
-插件对 `4014` 内置自动降级：清除 `1<<24` 位后重新连接，仅保留群消息能力，退群自动解绑不可用，其余功能不受影响。降级会在控制台输出告警，且 `/newmcbot status` 的「退群解绑」一项显示为不可用。
+插件对 `4014` 内置自动降级：清除 `1<<24` 位后重新连接，仅保留群消息能力，退群自动解绑不可用，其余功能不受影响。降级会在控制台输出告警，且 `/newbot status` 的「退群解绑」一项显示为不可用。
 
 须注意：权限被平台回收时，已建立的连接不会立即报错，仅表现为收不到成员事件。若退群解绑长期失效，应优先核查该 Intent 的授权状态。
 
@@ -215,7 +215,7 @@ AppSecret 支持在平台侧查看与重置。重置后所有已部署实例须�
 
 ### 6.1 获取插件
 
-从 GitHub Releases 下载 `NewMCBot-1.0.0.jar`：
+从 GitHub Releases 下载 `NewBot-1.0.0.jar`：
 
 ```
 https://github.com/239LAN/NewMCBot/releases
@@ -227,7 +227,7 @@ https://github.com/239LAN/NewMCBot/releases
 
 1. 停止服务器。
 2. 将 jar 放入服务端 `plugins/` 目录。
-3. 启动服务器一次，生成 `plugins/NewMCBot/config.yml`。
+3. 启动服务器一次，生成 `plugins/NewBot/config.yml`。
 4. 停止服务器，按第 7 节填写配置。
 5. 重新启动服务器。
 
@@ -236,7 +236,7 @@ https://github.com/239LAN/NewMCBot/releases
 ### 6.3 目录结构
 
 ```
-plugins/NewMCBot/
+plugins/NewBot/
 ├── config.yml      配置
 └── bindings.db     SQLite 数据库（type: sqlite 时生成）
 ```
@@ -245,7 +245,7 @@ plugins/NewMCBot/
 
 ## 7. 填写插件配置
 
-配置文件为 `plugins/NewMCBot/config.yml`。以下按配置段说明；未列出的键使用默认值即可，完整键列表见项目 README 第 6 节。
+配置文件为 `plugins/NewBot/config.yml`。以下按配置段说明；未列出的键使用默认值即可，完整键列表见项目 README 第 6 节。
 
 ### 7.1 最小可用配置
 
@@ -281,7 +281,7 @@ group:
 [QQ] 机器人被加入群 group_openid=XXXXXXXXXXXXXXXX（如为目标群，请填入 config.yml 的 group.openid），操作人=XXXX
 ```
 
-**方式二**：在群内 @ 机器人发送任意一条消息，控制台输出 `发现群 group_openid=...`；亦可执行 `/newmcbot group` 查看最近活跃的群及其 openid。
+**方式二**：在群内 @ 机器人发送任意一条消息，控制台输出 `发现群 group_openid=...`；亦可执行 `/newbot group` 查看最近活跃的群及其 openid。
 
 取得该值后填入 `group.openid` 并重启服务器。**未填写该值前，插件会忽略所有群消息**，这是初次部署时「机器人无响应」的首要原因。
 
@@ -310,7 +310,7 @@ binding:
 
 ```yaml
 gate:
-  bypass-permission: "newmcbot.bypass"
+  bypass-permission: "newbot.bypass"
   exempt-ops: true
   fail-mode: closed
   kick-on-unbind: false
@@ -325,7 +325,7 @@ gate:
 
 | 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `bypass-permission` | `newmcbot.bypass` | 拥有该权限节点的玩家跳过绑定检查 |
+| `bypass-permission` | `newbot.bypass` | 拥有该权限节点的玩家跳过绑定检查 |
 | `exempt-ops` | `true` | OP 是否豁免 |
 | `fail-mode` | `closed` | `closed`：机器人未就绪时拒绝未绑定玩家登录；`open`：放行并写入 `FAIL_OPEN` 审计记录 |
 | `kick-on-unbind` | `false` | 玩家退群解绑后，是否将其在线角色踢下线 |
@@ -337,8 +337,8 @@ gate:
 **首次配置须预留管理员通道**，否则 `fail-mode: closed` 下管理员本人也无法进入服务器。满足以下任一条件即可：
 
 - 以 OP 身份进入（`exempt-ops: true`）
-- 拥有 `newmcbot.bypass` 权限
-- 通过控制台执行 `/newmcbot bind <游戏名> <openid>` 完成手动绑定
+- 拥有 `newbot.bypass` 权限
+- 通过控制台执行 `/newbot bind <游戏名> <openid>` 完成手动绑定
 
 ### 7.5 存储与租约
 
@@ -348,10 +348,10 @@ storage:
   mysql:
     host: 127.0.0.1
     port: 3306
-    database: newmcbot
+    database: newbot
     username: root
     password: ""
-    table-prefix: "newmcbot_"
+    table-prefix: "newbot_"
 
 lease:
   enabled: true
@@ -365,7 +365,7 @@ lease:
 | 多机部署、共享绑定数据 | `storage.type: mysql`，各服连接同一数据库 |
 | 同一 AppID 多实例 | 必须使用 MySQL。租约依赖共享存储，SQLite 无法跨机互斥 |
 
-租约用于防止同一 AppID 被多个服务器同时连接，避免回复重复与顶号。抢不到租约的实例不会建立 WebSocket 连接，`/newmcbot status` 显示租约被占用。
+租约用于防止同一 AppID 被多个服务器同时连接，避免回复重复与顶号。抢不到租约的实例不会建立 WebSocket 连接，`/newbot status` 显示租约被占用。
 
 ### 7.6 群内文案
 
@@ -375,9 +375,9 @@ lease:
 
 | 变更内容 | 生效方式 |
 | --- | --- |
-| 文案、绑定参数、门禁参数、群号 | `/newmcbot reload` |
+| 文案、绑定参数、门禁参数、群号 | `/newbot reload` |
 | `storage.type`、MySQL 连接参数 | 重启服务器 |
-| `bot.app-id`、`bot.app-secret` | `/newmcbot reload`，插件将重新获取 Token 并重连 |
+| `bot.app-id`、`bot.app-secret` | `/newbot reload`，插件将重新获取 Token 并重连 |
 | 事件订阅、IP 白名单 | 平台侧立即生效，插件断开重连后按新权限工作 |
 
 ---
@@ -387,18 +387,18 @@ lease:
 启动服务器后，控制台应依次出现以下输出：
 
 ```
-[NewMCBot] Enabling NewMCBot v1.0.0
-[NewMCBot] 存储已就绪: SQLite
-[NewMCBot] 已加载 0 条绑定
+[NewBot] Enabling NewBot v1.0.0
+[NewBot] 存储已就绪: SQLite
+[NewBot] 已加载 0 条绑定
 [QQ] 已就绪，机器人: <昵称>
-[NewMCBot] 已启用 | 群=<group_openid> | 存储=sqlite | fail-mode=CLOSED
+[NewBot] 已启用 | 群=<group_openid> | 存储=sqlite | fail-mode=CLOSED
 ```
 
 逐项核对：
 
 | 输出 | 含义 | 异常处理 |
 | --- | --- | --- |
-| `存储已就绪: SQLite` | 数据库初始化完成 | 报错时检查 `plugins/NewMCBot/` 写权限 |
+| `存储已就绪: SQLite` | 数据库初始化完成 | 报错时检查 `plugins/NewBot/` 写权限 |
 | `已加载 N 条绑定` | 已载入的绑定记录数 | 首次部署应为 0 |
 | `[QQ] 已就绪` | 鉴权与 WebSocket 连接成功 | 未出现时查看 `lastBotError` 与关闭码 |
 | `群=未配置` | 尚未填写 `group.openid` | 按 7.2 获取并填写后重启 |
@@ -406,10 +406,10 @@ lease:
 随后在控制台执行以下命令确认命令面正常：
 
 ```
-newmcbot about
-newmcbot version
-newmcbot status
-newmcbot group
+newbot about
+newbot version
+newbot status
+newbot group
 ```
 
 预期输出包含作者 `239LAN_`、仓库地址、版本号与构建时间；`status` 应显示机器人状态、群配置、绑定数量、存储类型、租约状态与 intents 分解。
@@ -432,9 +432,9 @@ newmcbot group
 | 8 | 玩家退出群聊 | 其全部绑定自动解除；`kick-on-unbind: true` 时在线角色被踢下线 |
 | 9 | 在非指定群 @ 机器人 | 无任何回复 |
 | 10 | 启动第二个使用同一 AppID 的实例 | 第二个实例不建立连接，提示租约被占用 |
-| 11 | 修改文案后执行 `/newmcbot reload` | 新文案生效，机器人重连成功 |
+| 11 | 修改文案后执行 `/newbot reload` | 新文案生效，机器人重连成功 |
 
-验收过程中可通过 `/newmcbot list` 与 `/newmcbot code <游戏名>` 核对绑定记录与验证码状态。
+验收过程中可通过 `/newbot list` 与 `/newbot code <游戏名>` 核对绑定记录与验证码状态。
 
 ---
 
@@ -447,7 +447,7 @@ newmcbot group
 - **授予机器人群管理员权限**，确保群成员事件可正常推送，并提升被动回复频控额度。
 - **验证码视同密码**。有效期 10 分钟、一次性，不得截图或发布至公开频道。
 - **监控关键日志**：`4014`（权限降级）、`4004`（鉴权失败）、`租约`（多实例冲突）、`Exception`（运行异常）。
-- **退群解绑存在盲区**。机器人离线期间发生的退群不会补发事件，建议定期通过 `/newmcbot list` 抽查，或另行建立群成员对账机制。
+- **退群解绑存在盲区**。机器人离线期间发生的退群不会补发事件，建议定期通过 `/newbot list` 抽查，或另行建立群成员对账机制。
 
 ---
 
@@ -461,14 +461,14 @@ newmcbot group
 | 关闭码 `4013` | intents 取值非法 | 核对 `bot.intents`，仅可使用 `50331648` 或 `33554432` |
 | 关闭码 `4914` / `4915` | 分片参数被拒 | 检查平台侧分片配置，或关闭分片 |
 | 群内 @ 机器人无任何回复 | `group.openid` 未填写或与当前群不一致 | 按 7.2 重新获取并填写，并确认控制台没有「忽略来自 … 的消息」告警 |
-| 回复「验证码无效或已过期」 | 验证码超时、已被使用，或玩家重连后取用了新码 | 执行 `/newmcbot code <游戏名>` 查看当前验证码 |
-| 玩家退群后绑定仍存在 | `1<<24` 未授权、机器人非群管理员，或离线期间退群 | 查看 `/newmcbot status` 的「退群解绑」状态；必要时手动 `/newmcbot unbind` |
+| 回复「验证码无效或已过期」 | 验证码超时、已被使用，或玩家重连后取用了新码 | 执行 `/newbot code <游戏名>` 查看当前验证码 |
+| 玩家退群后绑定仍存在 | `1<<24` 未授权、机器人非群管理员，或离线期间退群 | 查看 `/newbot status` 的「退群解绑」状态；必要时手动 `/newbot unbind` |
 | 第二个实例提示租约被占用 | 同一 AppID 已有实例在线 | 属设计行为；为第二个服务器配置独立 AppID，或使原实例下线 |
-| 玩家改名后无法进入 | 绑定以游戏名为准 | 管理员执行 `/newmcbot unbind <旧名>` 后重新绑定 |
+| 玩家改名后无法进入 | 绑定以游戏名为准 | 管理员执行 `/newbot unbind <旧名>` 后重新绑定 |
 | 基岩版玩家绑定失败 | Floodgate 为游戏名添加 `.` 或 `*` 前缀 | 当前版本未剥离前缀，须二次开发或在登录层处理 |
 | 玩家在其他群绑定无效 | 插件仅接受指定群 | 属设计行为，引导玩家进入 `group.openid` 对应的群 |
 
-排查顺序建议：控制台启动日志、`/newmcbot status`、`/newmcbot group`、平台侧事件订阅与 IP 白名单，最后核对群与 AppID 是否匹配。
+排查顺序建议：控制台启动日志、`/newbot status`、`/newbot group`、平台侧事件订阅与 IP 白名单，最后核对群与 AppID 是否匹配。
 
 ---
 
@@ -478,16 +478,16 @@ newmcbot group
 
 | 命令 | 权限 | 说明 |
 | --- | --- | --- |
-| `/newmcbot about` | 所有玩家 | 插件简介、作者、仓库、许可 |
-| `/newmcbot version` | 所有玩家 | 版本、构建时间、commit |
-| `/newmcbot help` | 所有玩家 | 命令列表 |
-| `/newmcbot status` | `newmcbot.admin` | 运行状态 |
-| `/newmcbot reload` | `newmcbot.admin` | 重载配置并重连 |
-| `/newmcbot list [页]` | `newmcbot.admin` | 绑定列表 |
-| `/newmcbot bind <游戏名> <openid>` | `newmcbot.admin` | 手动绑定 |
-| `/newmcbot unbind <游戏名>` | `newmcbot.admin` | 强制解绑 |
-| `/newmcbot code <游戏名>` | `newmcbot.admin` | 查看验证码 |
-| `/newmcbot group` | `newmcbot.admin` | 群配置与最近活跃群 |
+| `/newbot about` | 所有玩家 | 插件简介、作者、仓库、许可 |
+| `/newbot version` | 所有玩家 | 版本、构建时间、commit |
+| `/newbot help` | 所有玩家 | 命令列表 |
+| `/newbot status` | `newbot.admin` | 运行状态 |
+| `/newbot reload` | `newbot.admin` | 重载配置并重连 |
+| `/newbot list [页]` | `newbot.admin` | 绑定列表 |
+| `/newbot bind <游戏名> <openid>` | `newbot.admin` | 手动绑定 |
+| `/newbot unbind <游戏名>` | `newbot.admin` | 强制解绑 |
+| `/newbot code <游戏名>` | `newbot.admin` | 查看验证码 |
+| `/newbot group` | `newbot.admin` | 群配置与最近活跃群 |
 
 ### 12.2 群内指令
 

@@ -1,8 +1,8 @@
-package com.newmcbot.binding;
+package com.newbot.binding;
 
-import com.newmcbot.config.PluginConfig;
-import com.newmcbot.model.VerificationCode;
-import com.newmcbot.util.Text;
+import com.newbot.config.PluginConfig;
+import com.newbot.model.VerificationCode;
+import com.newbot.util.Text;
 
 import java.security.SecureRandom;
 import java.util.Locale;

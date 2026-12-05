@@ -1,4 +1,4 @@
-# NewMCBot
+# NewBot
 
 作者：**239LAN_**　许可：**AGPL-3.0**　仓库：https://github.com/239LAN/NewMCBot
 
@@ -30,8 +30,8 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 
 ## 2. 安装
 
-1. 将 `NewMCBot-1.0.0.jar` 放入 `plugins/` 目录。
-2. 启动一次服务器，生成 `plugins/NewMCBot/config.yml`。
+1. 将 `NewBot-1.0.0.jar` 放入 `plugins/` 目录。
+2. 启动一次服务器，生成 `plugins/NewBot/config.yml`。
 3. 按第 3 节完成配置。
 4. 重启服务器（`/reload` 无法保证第三方插件状态完整重建，建议重启）。
 
@@ -40,10 +40,10 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 ```bash
 chmod +x build.sh
 ./build.sh
-# 产物：target/NewMCBot-1.0.0.jar（已 shade okhttp / gson / sqlite / mysql 驱动）
+# 产物：target/NewBot-1.0.0.jar（已 shade okhttp / gson / sqlite / mysql 驱动）
 ```
 
-`build.sh` 会将版本号、构建时间与 git commit 写入 `build.properties`，`/newmcbot version` 读取该文件。亦可直接执行 `mvn package`，此时构建信息显示为 `dev / unknown`。
+`build.sh` 会将版本号、构建时间与 git commit 写入 `build.properties`，`/newbot version` 读取该文件。亦可直接执行 `mvn package`，此时构建信息显示为 `dev / unknown`。
 
 ---
 
@@ -54,7 +54,7 @@ chmod +x build.sh
 ```yaml
 bot:
   app-id: "<AppID>"
-  app-secret: "<AppSecret>"   # 或 ${NEWMCBOT_SECRET} 从环境变量读取
+  app-secret: "<AppSecret>"   # 或 ${NEWBOT_SECRET} 从环境变量读取
   sandbox: false
 ```
 
@@ -68,7 +68,7 @@ bot:
 [QQ] 机器人被加入群 group_openid=XXXXXXXXXXXXXXXX（如为目标群，请填入 config.yml 的 group.openid）
 ```
 
-**方式 B**：在群内发送任意一条 @ 机器人消息，控制台将输出 `发现群 group_openid=...`；亦可执行 `/newmcbot group` 查看最近活跃的群。
+**方式 B**：在群内发送任意一条 @ 机器人消息，控制台将输出 `发现群 group_openid=...`；亦可执行 `/newbot group` 查看最近活跃的群。
 
 将该值填入配置：
 
@@ -83,14 +83,14 @@ group:
 默认配置 `gate.fail-mode: closed`：机器人未就绪时，未绑定玩家一律拒绝登录。首次配置时须确保满足以下任一条件：
 
 - 以 OP 身份进入（`gate.exempt-ops: true`），或
-- 拥有 `newmcbot.bypass` 权限，或
-- 事先通过控制台执行 `/newmcbot bind <游戏名> <openid>` 完成手动绑定
+- 拥有 `newbot.bypass` 权限，或
+- 事先通过控制台执行 `/newbot bind <游戏名> <openid>` 完成手动绑定
 
 配置完成后重启，控制台应输出：
 
 ```
 [QQ] 已就绪，机器人: xxx
-[NewMCBot] 已启用 | 群=... | 存储=sqlite | fail-mode=CLOSED
+[NewBot] 已启用 | 群=... | 存储=sqlite | fail-mode=CLOSED
 ```
 
 ---
@@ -127,19 +127,19 @@ group:
 
 ## 5. 管理命令
 
-命令为 `/newmcbot`，管理权限 `newmcbot.admin`（默认授予 OP）。`about`、`version`、`help` 对所有玩家开放，其余子命令需要该权限。
+命令为 `/newbot`，管理权限 `newbot.admin`（默认授予 OP）。`about`、`version`、`help` 对所有玩家开放，其余子命令需要该权限。
 
 | 命令 | 说明 |
 | --- | --- |
-| `/newmcbot about` | 插件简介、作者 `239LAN_`、仓库地址、许可 |
-| `/newmcbot version` | 版本号、构建时间、git commit、适配版本 |
-| `/newmcbot status` | 机器人状态、群配置、绑定数量、存储、租约、intents |
-| `/newmcbot reload` | 重载配置并重建连接（存储类型变更须重启） |
-| `/newmcbot list [页]` | 绑定列表，每页 10 条 |
-| `/newmcbot bind <游戏名> <openid>` | 应急手动绑定 |
-| `/newmcbot unbind <游戏名>` | 强制解绑 |
-| `/newmcbot code <游戏名>` | 查看该玩家当前验证码与剩余有效期 |
-| `/newmcbot group` | 指定群配置与最近活跃的群 |
+| `/newbot about` | 插件简介、作者 `239LAN_`、仓库地址、许可 |
+| `/newbot version` | 版本号、构建时间、git commit、适配版本 |
+| `/newbot status` | 机器人状态、群配置、绑定数量、存储、租约、intents |
+| `/newbot reload` | 重载配置并重建连接（存储类型变更须重启） |
+| `/newbot list [页]` | 绑定列表，每页 10 条 |
+| `/newbot bind <游戏名> <openid>` | 应急手动绑定 |
+| `/newbot unbind <游戏名>` | 强制解绑 |
+| `/newbot code <游戏名>` | 查看该玩家当前验证码与剩余有效期 |
+| `/newbot group` | 指定群配置与最近活跃的群 |
 
 ---
 
@@ -167,7 +167,7 @@ binding:
   rate-limit-per-minute: 5
 
 gate:
-  bypass-permission: "newmcbot.bypass"
+  bypass-permission: "newbot.bypass"
   exempt-ops: true
   fail-mode: closed       # closed=机器人未就绪时拒绝登录；open=放行并记录审计
   kick-on-unbind: false   # 退群解绑后是否将在线玩家踢出
@@ -181,10 +181,10 @@ storage:
   mysql:
     host: 127.0.0.1
     port: 3306
-    database: newmcbot
+    database: newbot
     username: root
     password: ""
-    table-prefix: "newmcbot_"
+    table-prefix: "newbot_"
 
 lease:
   enabled: true
@@ -204,7 +204,7 @@ lease:
 
 ## 7. 数据与存储
 
-SQLite 数据库默认位于 `plugins/NewMCBot/bindings.db`，包含三张表：
+SQLite 数据库默认位于 `plugins/NewBot/bindings.db`，包含三张表：
 
 - `binding`：`member_openid`、`player_name`、`player_name_lower`（唯一索引）、`player_uuid`、`bound_at`、`bound_group`
 - `binding_log`：`BIND` / `UNBIND` / `GROUP_LEAVE_UNBIND` / `ADMIN_BIND` / `ADMIN_UNBIND` / `FAIL_OPEN`
@@ -218,7 +218,7 @@ MySQL 用于多机共享租约。**租约机制依赖共享存储**：跨机器�
 
 **Q：控制台报告关闭码 4014**
 
-表示未获得 `1<<24` 订阅权限。插件会自动降级为仅订阅群消息并重连，退群解绑不可用；`/newmcbot status` 将显示「退群解绑: 不可用」。请在开放平台开通群成员事件，或将 `bot.intents` 调整为 `33554432`。
+表示未获得 `1<<24` 订阅权限。插件会自动降级为仅订阅群消息并重连，退群解绑不可用；`/newbot status` 将显示「退群解绑: 不可用」。请在开放平台开通群成员事件，或将 `bot.intents` 调整为 `33554432`。
 
 **Q：控制台报告关闭码 4004**
 
@@ -234,7 +234,7 @@ MySQL 用于多机共享租约。**租约机制依赖共享存储**：跨机器�
 
 **Q：玩家改名后绑定失效**
 
-绑定以游戏名为准。首次成功登录会记录 UUID，但改名后仍需管理员执行 `/newmcbot unbind 旧名` 并重新绑定。
+绑定以游戏名为准。首次成功登录会记录 UUID，但改名后仍需管理员执行 `/newbot unbind 旧名` 并重新绑定。
 
 **Q：离线模式服务器是否安全**
 
@@ -244,7 +244,7 @@ MySQL 用于多机共享租约。**租约机制依赖共享存储**：跨机器�
 
 Floodgate 会为游戏名添加 `.` 或 `*` 前缀，当前版本未作剥离处理，可能导致绑定失败。如需支持，可在 `Text#isValidPlayerName` 调用前增加前缀处理。
 
-**Q：执行 `/newmcbot reload` 后机器人未重连**
+**Q：执行 `/newbot reload` 后机器人未重连**
 
 reload 会重建连接与租约；若修改了 `storage` 类型，须重启服务器。可通过控制台 `[QQ] 状态:` 日志确认。
 
@@ -255,7 +255,7 @@ reload 会重建连接与租约；若修改了 `storage` 类型，须重启服�
 - `app-secret` 建议通过 `${ENV_NAME}` 从环境变量注入，不应提交至 Git 仓库
 - 定期备份 `bindings.db`
 - 建议授予机器人群管理员权限，否则可能无法接收群成员事件
-- 退群解绑依赖事件推送；机器人离线期间发生的退群操作会遗留脏数据，建议定期通过 `/newmcbot list` 抽查，或后续增加群成员列表对账机制
+- 退群解绑依赖事件推送；机器人离线期间发生的退群操作会遗留脏数据，建议定期通过 `/newbot list` 抽查，或后续增加群成员列表对账机制
 - 验证码属于「持有即可用」的凭据：有效期 10 分钟且一次性使用，请勿截图或发布至公开频道
 
 ---
@@ -269,7 +269,7 @@ reload 会重建连接与租约；若修改了 `storage` 类型，须重启服�
 - 管理员手动绑定后同一玩家可正常进入；解绑后再次被拒绝
 - 单个 openid 第 3 个账号被上限拦截；同一游戏名被其他 openid 绑定时被拒
 - 控制台命令与状态输出
-- `/newmcbot about`、`/newmcbot version` 输出（含作者 239LAN_ 与仓库地址）
+- `/newbot about`、`/newbot version` 输出（含作者 239LAN_ 与仓库地址）
 - 编译打包（Java 17）
 
 需在真实机器人环境验证：
@@ -284,7 +284,7 @@ reload 会重建连接与租约；若修改了 `storage` 类型，须重启服�
 ## 11. 目录结构
 
 ```
-NewMCBot/
+NewBot/
 ├── pom.xml
 ├── build.sh              # 写入构建信息后打包
 ├── LICENSE               # AGPL-3.0
@@ -292,10 +292,10 @@ NewMCBot/
 ├── docs/
 │   └── setup.md          # 部署与配置教程
 └── src/main/
-    ├── java/com/newmcbot/
-    │   ├── NewMCBotPlugin.java
+    ├── java/com/newbot/
+    │   ├── NewBotPlugin.java
     │   ├── binding/      绑定、验证码、限流
-    │   ├── command/      /newmcbot（about、version、管理）
+    │   ├── command/      /newbot（about、version、管理）
     │   ├── config/       配置快照
     │   ├── gate/         登录门禁
     │   ├── model/        Binding / VerificationCode
@@ -314,7 +314,7 @@ NewMCBot/
 本项目以 **GNU Affero General Public License v3.0** 发布，全文见 [LICENSE](./LICENSE)。
 
 ```
-NewMCBot - QQ bot binding gate for Minecraft servers
+NewBot - QQ bot binding gate for Minecraft servers
 Copyright (C) 2026 239LAN_
 
 This program is free software: you can redistribute it and/or modify

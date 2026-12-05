@@ -1,4 +1,4 @@
-package com.newmcbot.config;
+package com.newbot.config;
 
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -74,7 +74,7 @@ public final class PluginConfig {
         this.codeMaxAttempts = Math.max(1, c.getInt("binding.code-max-attempts", 5));
         this.rateLimitPerMinute = Math.max(1, c.getInt("binding.rate-limit-per-minute", 5));
 
-        this.bypassPermission = c.getString("gate.bypass-permission", "newmcbot.bypass");
+        this.bypassPermission = c.getString("gate.bypass-permission", "newbot.bypass");
         this.exemptOps = c.getBoolean("gate.exempt-ops", true);
         this.failMode = "open".equalsIgnoreCase(c.getString("gate.fail-mode", "closed"))
                 ? FailMode.OPEN : FailMode.CLOSED;
@@ -88,11 +88,11 @@ public final class PluginConfig {
                 ? StorageType.MYSQL : StorageType.SQLITE;
         this.mysqlHost = c.getString("storage.mysql.host", "127.0.0.1").trim();
         this.mysqlPort = c.getInt("storage.mysql.port", 3306);
-        this.mysqlDatabase = c.getString("storage.mysql.database", "newmcbot").trim();
+        this.mysqlDatabase = c.getString("storage.mysql.database", "newbot").trim();
         this.mysqlUsername = c.getString("storage.mysql.username", "root").trim();
         this.mysqlPassword = c.getString("storage.mysql.password", "");
-        String prefix = c.getString("storage.mysql.table-prefix", "newmcbot_");
-        this.tablePrefix = prefix == null ? "newmcbot_" : prefix.replaceAll("[^A-Za-z0-9_]", "");
+        String prefix = c.getString("storage.mysql.table-prefix", "newbot_");
+        this.tablePrefix = prefix == null ? "newbot_" : prefix.replaceAll("[^A-Za-z0-9_]", "");
 
         this.leaseEnabled = c.getBoolean("lease.enabled", true);
         this.leaseTtlSeconds = Math.max(30, c.getLong("lease.ttl-seconds", 90));

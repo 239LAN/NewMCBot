@@ -1,5 +1,5 @@
 # ============================================================
-# NewMCBot —— QQ 官方机器人绑定门禁
+# NewBot —— QQ 官方机器人绑定门禁
 # 文档：见插件同目录 README.md
 # ============================================================
 
@@ -38,7 +38,7 @@ binding:
 
 gate:
   # 拥有该权限的玩家跳过绑定检查
-  bypass-permission: "newmcbot.bypass"
+  bypass-permission: "newbot.bypass"
   # OP 是否豁免
   exempt-ops: true
   # closed: 机器人离线时拒绝未绑定玩家登录；open: 放行并记录待补绑名单
@@ -59,10 +59,10 @@ storage:
   mysql:
     host: 127.0.0.1
     port: 3306
-    database: newmcbot
+    database: newbot
     username: root
     password: ""
-    table-prefix: "newmcbot_"
+    table-prefix: "newbot_"
 
 lease:
   # 防止同一个 AppID 被两个服同时使用（顶号）

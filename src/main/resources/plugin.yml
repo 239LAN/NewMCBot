@@ -1,18 +1,18 @@
-name: NewMCBot
+name: NewBot
 version: 1.0.0
-main: com.newmcbot.NewMCBotPlugin
+main: com.newbot.NewBotPlugin
 api-version: '1.20'
 authors: [ 239LAN_ ]
 website: https://github.com/239LAN/NewMCBot
 description: QQ 官方机器人绑定门禁：未绑定 QQ 的玩家无法进入服务器
 commands:
-  newmcbot:
-    description: NewMCBot 命令（about / version 所有玩家可用）
-    usage: /newmcbot help
+  newbot:
+    description: NewBot 命令（about / version 所有玩家可用）
+    usage: /newbot help
 permissions:
-  newmcbot.admin:
-    description: 管理 NewMCBot
+  newbot.admin:
+    description: 管理 NewBot
     default: op
-  newmcbot.bypass:
+  newbot.bypass:
     description: 跳过 QQ 绑定检查
     default: false

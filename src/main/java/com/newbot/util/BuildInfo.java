@@ -1,4 +1,4 @@
-package com.newmcbot.util;
+package com.newbot.util;
 
 import java.io.IOException;
 import java.io.InputStream;

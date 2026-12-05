@@ -1,4 +1,4 @@
-package com.newmcbot.qq;
+package com.newbot.qq;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;

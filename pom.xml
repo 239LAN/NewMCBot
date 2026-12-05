@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.newmcbot</groupId>
-    <artifactId>NewMCBot</artifactId>
+    <groupId>com.newbot</groupId>
+    <artifactId>NewBot</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>NewMCBot</name>
+    <name>NewBot</name>
     <description>Minecraft QQ 官方机器人绑定门禁：未绑定 QQ 的玩家无法进入服务器</description>
     <url>https://github.com/239LAN/NewMCBot</url>
 
@@ -87,7 +87,7 @@
     </dependencies>
 
     <build>
-        <finalName>NewMCBot-${project.version}</finalName>
+        <finalName>NewBot-${project.version}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -114,15 +114,15 @@
                             <relocations>
                                 <relocation>
                                     <pattern>okhttp3</pattern>
-                                    <shadedPattern>com.newmcbot.libs.okhttp3</shadedPattern>
+                                    <shadedPattern>com.newbot.libs.okhttp3</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>okio</pattern>
-                                    <shadedPattern>com.newmcbot.libs.okio</shadedPattern>
+                                    <shadedPattern>com.newbot.libs.okio</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>com.google.gson</pattern>
-                                    <shadedPattern>com.newmcbot.libs.gson</shadedPattern>
+                                    <shadedPattern>com.newbot.libs.gson</shadedPattern>
                                 </relocation>
                             </relocations>
                             <filters>
