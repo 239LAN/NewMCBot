@@ -31,7 +31,7 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 
 ## 2. 安装
 
-1. 将 `NewBot-1.0.1.jar` 放入 `plugins/` 目录。
+1. 将 `NewBot-1.0.1-bukkit.jar` 放入 `plugins/` 目录。
 2. 启动一次服务器，生成 `plugins/NewBot/config.yml`。
 3. 按第 3 节完成配置。
 4. 重启服务器（`/reload` 无法保证第三方插件状态完整重建，建议重启）。
