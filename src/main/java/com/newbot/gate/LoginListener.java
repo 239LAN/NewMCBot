@@ -49,7 +49,7 @@ public final class LoginListener implements Listener {
             return;
         }
 
-        String address = player.getAddress() == null ? "" : player.getAddress().getHostString();
+        String address = event.getAddress() == null ? "" : event.getAddress().getHostAddress();
         VerificationCode code = plugin.codeService().getOrCreate(
                 player.getName(), player.getUniqueId(), address);
         event.disallow(PlayerLoginEvent.Result.KICK_OTHER,
