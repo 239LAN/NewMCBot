@@ -13,6 +13,8 @@ Minecraft 服务器的 QQ 官方机器人绑定门禁插件。未完成 QQ 绑�
 
 完整部署流程见 [部署与配置教程](./docs/setup.md)，涵盖开发者账号注册、机器人创建、事件订阅、插件配置与功能验收。
 
+Fabric 移植版源码位于 [`fabric/`](./fabric)，构建与安装说明见 [fabric/README.md](./fabric/README.md)。
+
 ---
 
 ## 1. 环境要求

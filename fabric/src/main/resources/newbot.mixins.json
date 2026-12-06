@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.newbot.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "LoginGateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

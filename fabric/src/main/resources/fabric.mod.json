@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "newbot",
+  "version": "${version}",
+  "name": "NewBot",
+  "description": "QQ 官方机器人绑定门禁：未绑定 QQ 的玩家无法进入服务器",
+  "authors": [
+    "239LAN_"
+  ],
+  "contact": {
+    "homepage": "https://github.com/239LAN/NewMCBot",
+    "sources": "https://github.com/239LAN/NewMCBot"
+  },
+  "license": "AGPL-3.0",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.newbot.NewBotMod"
+    ]
+  },
+  "mixins": [
+    "newbot.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
